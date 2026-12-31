@@ -1,0 +1,14 @@
+name: projekt7386
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
+  web:
+    build:
+      context: .
+      dockerfile: ./web/Dockerfile
+    ports:
+      - "${WEB_PORT_HTTP:-80}:80"
+      - "${WEB_PORT_HTTPS:-443}:443"
