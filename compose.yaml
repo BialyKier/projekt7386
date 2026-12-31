@@ -1,14 +1,14 @@
 name: projekt7386
 
 services:
-  server:
+  srv-server:
+    container_name: srv-server-cname
     build:
-      context: .
-      dockerfile: ./server/Dockerfile
-  web:
-    build:
-      context: .
-      dockerfile: ./web/Dockerfile
+      context: ./apps/server
+      dockerfile: Dockerfile
+    image: srv-server-img
+    networks:
+      - net-public
     ports:
       - "${WEB_PORT_HTTP:-80}:80"
       - "${WEB_PORT_HTTPS:-443}:443"
