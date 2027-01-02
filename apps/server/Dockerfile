@@ -8,3 +8,5 @@ RUN apt-get update && \
 COPY ./conf.d /etc/nginx/conf.d/
 
 WORKDIR /etc/nginx/
+
+EXPOSE 80 443
