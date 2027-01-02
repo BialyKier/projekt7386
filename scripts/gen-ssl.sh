@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# GENERATE SSL CERTIFICATE FOR NGINX
+# GENERATE SSL CERTIFICATE
 
 # 1 Error handling
 
@@ -11,6 +11,7 @@ handle_error() {
     echo "Error occurred in script at line: $1 (command: $2, exit code: $exit_code)" >&2
     exit "$exit_code"
 }
+
 trap 'handle_error "$LINENO" "$BASH_COMMAND"' ERR
 
 # if [[ -f .env ]]; then
