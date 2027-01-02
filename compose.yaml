@@ -11,8 +11,8 @@ services:
     networks:
       - net-public
     ports:
-      - "${WEB_PORT_HTTP:-80}:80"
-      - "${WEB_PORT_HTTPS:-443}:443"
+      - "${SERVER_PORT_HTTP:-80}:80"
+      - "${SERVER_PORT_HTTPS:-443}:443"
     volumes:
       - ./apps/public_html:/usr/share/nginx/html:ro
       - ./ssl:/etc/ssl/dyplomowa:ro
@@ -35,6 +35,10 @@ services:
     networks:
       - net-public
       - net-private
+    volumes:
+      - ./apps/web:/app
+    environment:
+      - PORT=${WEB_PORT:-3551}
 networks:
     net-public:
         driver: bridge
