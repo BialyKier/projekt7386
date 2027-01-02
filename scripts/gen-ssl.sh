@@ -24,13 +24,16 @@ trap 'handle_error "$LINENO" "$BASH_COMMAND"' ERR
 
 # 2 Variables
 
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+CERT_DIR_NAME_HOST="$PROJECT_ROOT/ssl"
 CERT_DIR_NAME="/certs"
-CERT_DIR_NAME_HOST="$PWD/ssl"
 
 HOST_UID=$(id -u)
 HOST_GID=$(id -g)
 
 FILE_NAME="dyplomowa"
+ALPINE_IMG_VERSION="alpine:3.23"
 
 KEY_FILE="${CERT_DIR_NAME_HOST}/$FILE_NAME.key"
 CRT_FILE="${CERT_DIR_NAME_HOST}/$FILE_NAME.crt"
@@ -60,14 +63,13 @@ docker run --rm \
     -e ENV_FILE_NAME="$FILE_NAME" \
     -e ENV_HOST_UID="$HOST_UID" \
     -e ENV_HOST_GID="$HOST_GID" \
-    alpine sh -c '
+    "$ALPINE_IMG_VERSION" sh -c '
     apk add --no-cache openssl && \
     openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
         -keyout "$ENV_CERT_DIR_NAME/$ENV_FILE_NAME.key" \
         -out "$ENV_CERT_DIR_NAME/$ENV_FILE_NAME.crt" \
         -subj "/C=PL/ST=Mazowieckie/L=Warszawa/O=MojaFirma/OU=IT/CN=localhost" \
         -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" && \
-
         chown "$ENV_HOST_UID:$ENV_HOST_GID" "$ENV_CERT_DIR_NAME/$ENV_FILE_NAME.key" "$ENV_CERT_DIR_NAME/$ENV_FILE_NAME.crt" && \
         chmod 600 "$ENV_CERT_DIR_NAME/$ENV_FILE_NAME.key" && \
         chmod 644 "$ENV_CERT_DIR_NAME/$ENV_FILE_NAME.crt"
